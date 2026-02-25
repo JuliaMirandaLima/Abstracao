@@ -1,5 +1,5 @@
 package exercicio3;
-
+//prof esse nao deu certo:(
 public class Main {
     public static void main(String[] args) {
         // fornecedres
@@ -49,26 +49,11 @@ public class Main {
             System.out.println("Preco: R$" + p.getPreco());
         }
 
-        // *Exibir fornecedor de um produto
-        System.out.println("\n=================================");
-        System.out.println("FORNECEDOR DO NOTEBOOK");
-        System.out.println("=================================");
+        System.out.println("\n---------------------------------");
+        System.out.println("fornecedor do nootbook");
+        System.out.println("-----------------------------------");
         System.out.println("Produto: " + produto1.getNome());
         System.out.println("Fornecedor: " + produto1.getFornecedor().getNome());
         System.out.println("CNPJ: " + produto1.getFornecedor().getCnpj());
-
-        // Mostrando notas fiscais completas
-        System.out.println("\n=================================");
-        System.out.println("NOTAS FISCAIS");
-        System.out.println("=================================");
-        for (Pedido p : cliente.getPedidos()) {
-            System.out.println("Pedido - Data: " + p.getData());
-            System.out.println("Nota Fiscal: " + p.getNotaFiscal().getInformacoes()); // CORRIGIDO
-            System.out.println("Informacoes:");
-            for (String info : p.getNotaFiscal().getInformacoes()) {
-                System.out.println("  - " + info);
-            }
-            System.out.println();
-        }
     }
 }

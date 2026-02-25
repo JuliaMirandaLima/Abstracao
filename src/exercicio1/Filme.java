@@ -1,7 +1,5 @@
 package exercicio1;
 
-import java.util.LinkedList;
-
 public class Filme {
     private String titulo;
      private Elenco elenco;

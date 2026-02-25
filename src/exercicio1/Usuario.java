@@ -1,6 +1,4 @@
 package exercicio1;
-
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 public class Usuario {
