@@ -10,6 +10,7 @@ public class Perfil {
     }
     public Perfil(String nome) {
         this.nome = nome;
+
     }
     public String getNome() {
         return nome;
@@ -24,11 +25,15 @@ public class Perfil {
         this.historico = historico;
     }
     public void assitirFilme(Filme filme){
-        historico.add(filme);
+        if (historico == null) {
+        historico = new LinkedList<Filme>();
+    }
+    historico.add(filme);
+}
     }
     
 
    
 
 
-}
+

@@ -1,39 +1,24 @@
 package exercicio2;
 
-// Classe Prontuario
+import java.util.LinkedList;
+
 public class Prontuario {
-    private String data;
-    private String descricao;
-    private String diagnostico;
-    
-    public Prontuario(String data, String descricao, String diagnostico) {
-        this.data = data;
-        this.descricao = descricao;
-        this.diagnostico = diagnostico;
-    
+    private LinkedList<String> informacoes;
+
+    public Prontuario() {
+        this.informacoes = new LinkedList<String>();
     }
 
-    public String getData() {
-        return data;
+    public LinkedList<String> getInformacoes() {
+        return informacoes;
     }
 
-    public void setData(String data) {
-        this.data = data;
+    public void setInformacoes(LinkedList<String> informacoes) {
+        this.informacoes = informacoes;
     }
 
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public String getDiagnostico() {
-        return diagnostico;
-    }
-
-    public void setDiagnostico(String diagnostico) {
-        this.diagnostico = diagnostico;
+    // adiciona uma informacao ao prontuario
+    public void adicionarInfo(String info) {
+        informacoes.add(info);
     }
 }

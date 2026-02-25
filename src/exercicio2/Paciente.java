@@ -1,60 +1,38 @@
 package exercicio2;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedList;
 
-// Classe Paciente
 public class Paciente {
     private String nome;
-    private String cpf;
-    private List<Consulta> consultas;
-    
-    public Paciente(String nome, String cpf) {
-        this.nome = nome;
-        this.cpf = cpf;
-        
-        this.consultas = new ArrayList<>();
+    private LinkedList<Consulta> consultas;
+
+    public Paciente() {
+        this.consultas = new LinkedList<Consulta>();//criado pra garantir que se aciente sumir a consulta dele tbm some
     }
 
+    public Paciente(String nome) {
+        this.nome = nome;
+        this.consultas = new LinkedList<Consulta>();
+    }
 
     public String getNome() {
         return nome;
     }
 
-
-
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-
-
-    public String getCpf() {
-        return cpf;
-    }
-
-
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-
-
-    public List<Consulta> getConsultas() {
+    public LinkedList<Consulta> getConsultas() {
         return consultas;
     }
 
-
-
-    public void setConsultas(List<Consulta> consultas) {
+    public void setConsultas(LinkedList<Consulta> consultas) {
         this.consultas = consultas;
     }
 
-     public void adicionarConsulta(Consulta consulta) {
-        this.consultas.add(consulta);
+    //agregacao
+    public void adicionarConsulta(Consulta consulta) {
+        consultas.add(consulta);
     }
-
-    
-    
 }

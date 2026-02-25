@@ -2,109 +2,87 @@ package exercicio2;
 
 public class Main {
     public static void main(String[] args) {
-        Hospital hospita = new Hospital("Hospital São Lucas");
+        // Criando hospital (composicao - hospital existe)
+        Hospital hospital = new Hospital("Hospital Sao Lucas");
+
+        // Criando medicos (podem existir sem hospital - agregacao)
+        Medico drJoao = new Medico("Dr. Joao", "Cardiologista");
+        Medico drMaria = new Medico("Dra. Maria", "Pediatra");
         
+        // agreacao
+        hospital.adicionarMedico(drJoao);
+        hospital.adicionarMedico(drMaria);
 
-        //criando médicos
-        Medico medico1 = new Medico("Dr. João Silva", "123.456.789-00", "CRM-12345", "Cardiologista");
-        Medico medico2 = new Medico("Dra. Maria Santos", "987.654.321-00", "CRM-54321", "Pediatra");
+        //composicao
+        hospital.criarPaciente("Carlos");
+        hospital.criarPaciente("Ana");
 
-        hospita.adicionarMedico(medico1);
-        hospita.adicionarMedico(medico2);
+        //pegar pra imprimir o prontuario e a consulta e ele rs
+        Paciente pacienteCarlos = hospital.getPacientes().get(0);
+        Paciente pacienteAna = hospital.getPacientes().get(1);
 
-        //criando pacientes 
-        Paciente paciente1 = new Paciente("Joao Almeida", "111.111.111-00");
-        Paciente paciente2 = new Paciente("Milena Cruz", "222.222.222-99");
-         Paciente paciente3 = new Paciente("Julia Miranda Lima" , "122.333.222.33");
+        //esqueleto da consula - 2 pro carlos e 1 pra ana
+        Consulta consulta1 = new Consulta("25/02/2026", drJoao);
+        consulta1.adicionarInfoProntuario("Paciente com pressao alta");
+        consulta1.adicionarInfoProntuario("Receitado remedio X");
+        pacienteCarlos.adicionarConsulta(consulta1);
 
-         hospita.adicionarPaciente(paciente1);
-         hospita.adicionarPaciente(paciente2);
-         hospita.adicionarPaciente(paciente3);
+        Consulta consulta2 = new Consulta("26/02/2026", drMaria);
+        consulta2.adicionarInfoProntuario("Paciente com febre");
+        consulta2.adicionarInfoProntuario("Recomendado repouso");
+        pacienteCarlos.adicionarConsulta(consulta2);
 
-        Consulta consulta1 = new Consulta("12/02/2025", "13:00", medico1, paciente1);
-        Consulta consulta2 = new Consulta("12/02/2025", "13:00", medico2, paciente2);
-        Consulta consulta3 = new Consulta("13/02/2025", "13:00", medico1, paciente1);
-
-        paciente1.adicionarConsulta(consulta1);
-        paciente2.adicionarConsulta(consulta2);
-        paciente1.adicionarConsulta(consulta3);
-
-        consulta1.gerarProntuario("vomito e diarreia", "virose");
-        consulta2.gerarProntuario("machas no corpo e dor no corpo", "Dengue");
-        consulta3.gerarProntuario("manchas no corpo e coceira" , "catapora");
-
-        System.out.println("----------------------------");
-        System.out.println( hospita.getNome());
-        System.out.println("----------------------------");
-
-        System.out.println("Paciente : " + paciente1.getNome());
-        System.out.println("CPF: " + paciente1.getCpf());
         
-        for (Consulta c : paciente1.getConsultas()) {
-            System.out.println( "-----------------------------------");
-            System.out.println("data: " + c.getData());
-            System.out.println("hora: " + c.getHora());
-            System.out.println("médico : " + c.getMedico().getNome() + "-" + c.getMedico().getEspecialidade());
-            System.out.println("identificaçaão médica : "+ c.getMedico().getCrm());
-            if(c.temProntuario()){
-                System.out.println("Diagnóstico : " + c.getProntuario().getDiagnostico());
-                System.out.println("------------------------------------");
+        Consulta consulta3 = new Consulta("25/02/2026", drMaria);
+        consulta3.adicionarInfoProntuario("Paciente com alergia");
+        consulta3.adicionarInfoProntuario("Receitado antialergico");
+        pacienteAna.adicionarConsulta(consulta3);
 
-            }
+        // listando consulta de cada um
 
-            else { 
-                System.out.println("Ainda não possiui prontoarios inseridos");
-                System.out.println("-------------------------------------------");
+        //Ana
+        System.out.println("----------------------------------");
+        System.out.println("Paciente Ana");
+        System.out.println("----------------------------------");
+        for (Consulta c : pacienteAna.getConsultas()) {
+            System.out.println("Data: " + c.getData());
+        }
+        // *Mostrar historico de prontuarios
+        System.out.println("\n----------------------------------");
+        System.out.println("Historico Ana");
+        System.out.println("----------------------------------\"");
+        for (Consulta c : pacienteAna.getConsultas()) {
+            System.out.println("Data: " + c.getData());
+            System.out.println("Medico: " + c.getMedico().getNome());
+            System.out.println("Especiealidade médica :" + c.getMedico().getEspecialidade());
+            System.out.println("Prontuario:");
+            for (String info : c.getProntuario().getInformacoes()) {
+                System.out.println("  - " + info);
             }
-            
+            System.out.println();
         }
 
-        System.out.println("Paciente : " + paciente2.getNome());
-        System.out.println("CPF: " + paciente2.getCpf());
-        
-        
-
-        for (Consulta c : paciente2.getConsultas()) {
-            System.out.println( "-----------------------------------");
-            System.out.println("data: " + c.getData());
-            System.out.println("hora: " + c.getHora());
-            System.out.println("médico : " + c.getMedico().getNome() + "-" + c.getMedico().getEspecialidade());
-            System.out.println("identificaçaão médica : "+ c.getMedico().getCrm());
-            if(c.temProntuario()){
-                System.out.println("Diagnóstico : " + c.getProntuario().getDiagnostico());
-                System.out.println("------------------------------------");
-
-            }
-
-            else { 
-                System.out.println("Ainda não possiui prontoarios inseridos");
-                System.out.println("-------------------------------------------");
-            }
-            
+        //PEdro
+         System.out.println("----------------------------------");
+        System.out.println("Paciente Carlos");
+        System.out.println("----------------------------------");
+        for (Consulta c : pacienteCarlos.getConsultas()) {
+            System.out.println("Data: " + c.getData());
         }
 
-        System.out.println("Paciente : " + paciente3.getNome());
-        System.out.println("CPF: " + paciente3.getCpf());
-
-        for (Consulta c : paciente3.getConsultas()) {
-            System.out.println( "-----------------------------------");
-            System.out.println("data: " + c.getData());
-            System.out.println("hora: " + c.getHora());
-            System.out.println("médico : " + c.getMedico().getNome() + "-" + c.getMedico().getEspecialidade());
-            System.out.println("identificaçaão médica : "+ c.getMedico().getCrm());
-            if(c.temProntuario()){
-                System.out.println("Diagnóstico : " + c.getProntuario().getDiagnostico());
-                System.out.println("------------------------------------");
-
-            } else { 
-                System.out.println("Ainda não possiui prontoarios inseridos");
-                System.out.println("-------------------------------------------");
+        // *Mostrar historico de prontuarios
+        System.out.println("\n----------------------------------");
+        System.out.println("Historico Carlos");
+        System.out.println("----------------------------------\"");
+        for (Consulta c : pacienteCarlos.getConsultas()) {
+            System.out.println("Data: " + c.getData());
+            System.out.println("Medico: " + c.getMedico().getNome());
+            System.out.println("Especialidade médica : "+ c.getMedico().getEspecialidade());
+            System.out.println("Prontuario:");
+            for (String info : c.getProntuario().getInformacoes()) {
+                System.out.println("  - " + info);
             }
-            
+            System.out.println();
         }
-        
-
     }
-    
-
 }
