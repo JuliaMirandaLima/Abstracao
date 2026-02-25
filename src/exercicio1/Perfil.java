@@ -1,15 +1,15 @@
 package exercicio1;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Perfil {
     private String nome;
-    private ArrayList<Conteudo> historico;
+    private LinkedList<Filme> historico;
 
-    public Perfil(String nome){
+    public Perfil() {
+    }
+    public Perfil(String nome) {
         this.nome = nome;
-        this.historico = new ArrayList<>();
-
     }
     public String getNome() {
         return nome;
@@ -17,21 +17,18 @@ public class Perfil {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    public ArrayList<Conteudo> getHistorico() {
+    public LinkedList<Filme> getHistorico() {
         return historico;
     }
-    public void setHistorico(ArrayList<Conteudo> historico) {
+    public void setHistorico(LinkedList<Filme> historico) {
         this.historico = historico;
     }
-
-    public void addConteudo(Conteudo conteudo){
-        historico.add(conteudo);
-
+    public void assitirFilme(Filme filme){
+        historico.add(filme);
     }
     
 
-
-
+   
 
 
 }

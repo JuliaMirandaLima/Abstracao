@@ -1,29 +1,29 @@
 package exercicio1;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Elenco {
-    private ArrayList<Pessoa> atores; // criei essa classe pq o elenco vai ser composto de varios atores
-    // o elenco pode trazer mais coisas como quantos membros tem etc 
 
-    public Elenco(){
-        this.atores = new ArrayList<>();
+    private LinkedList<Ator> atores;
 
+     public Elenco() {
+        atores = new LinkedList<>();
     }
 
-    public ArrayList<Pessoa> getAtores() {
+    public LinkedList<Ator> getAtores() {
         return atores;
     }
 
-    public void setAtores(ArrayList<Pessoa> atores) {
+    public void setAtores(LinkedList<Ator> atores) {
         this.atores = atores;
     }
-
-    public void adicionarAtores(Pessoa pessoa){
-        atores.add(pessoa);
+    // agregacao
+    public void addAtorNoElenco(Ator ator){
+        atores.add(ator);
 
     }
-    
+
     
     
 

@@ -1,33 +1,31 @@
 package exercicio1;
+
+import java.util.LinkedList;
+
 public class Filme {
-    private Elenco elencoAtores;
-    private Pessoa diretor;
     private String titulo;
+     private Elenco elenco;
+     
+     
+     public Filme() {
+    }
+     public Filme( Elenco elenco) {
+        this.elenco = elenco;
+    }
+     public String getTitulo() {
+         return titulo;
+     }
+     public void setTitulo(String titulo) {
+         this.titulo = titulo;
+     }
+     public Elenco getElenco() {
+         return elenco;
+     }
+     public void setElenco(Elenco elenco) {
+         this.elenco = elenco;
+     }
 
-    public Filme(String titulo, Pessoa diretor){
-        this.titulo = titulo;
-        this.diretor = diretor;
-        this.elencoAtores = new Elenco();
-
-    }
-    public Elenco getElencoAtores() {
-        return elencoAtores;
-    }
-    public void setElencoAtores(Elenco elencoAtores) {
-        this.elencoAtores = elencoAtores;
-    }
-    public Pessoa getDiretor() {
-        return diretor;
-    }
-    public void setDiretor(Pessoa diretor) {
-        this.diretor = diretor;
-    }
-    public String getTitulo() {
-        return titulo;
-    }
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
+    
     
     
 }
